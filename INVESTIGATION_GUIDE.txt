@@ -1,0 +1,220 @@
+# SOC Investigation Guide - Attack Timeline Analysis
+
+## Your Mission
+You are a SOC Level 1 Analyst monitoring a corporate domain controller (SRV-DC01.corp.local).
+Your task is to identify the attack chain hidden among normal system activity.
+
+---
+
+## Attack Phases to Identify
+
+### Phase 1: Initial Access (Brute Force)
+**What to look for:**
+- Multiple failed login attempts (Event ID 4625)
+- Same username, same source IP
+- Short time intervals between attempts
+
+**Key Indicators:**
+- Event ID: 4625 (Failed Login)
+- Target: administrator account
+- Source IP: 192.168.1.105
+- Time: Around 10:01 - 10:03
+
+**MITRE ATT&CK:** T1110 - Brute Force
+
+**Question:** How many failed login attempts occurred before success?
+
+---
+
+### Phase 2: Successful Compromise
+**What to look for:**
+- Successful login after multiple failures
+- Same IP address as failed attempts
+
+**Key Indicators:**
+- Event ID: 4624 (Successful Login)
+- Target: administrator account
+- Source IP: 192.168.1.105
+- Time: Around 10:04
+
+**Question:** What account was compromised?
+
+---
+
+### Phase 3: Privilege Escalation
+**What to look for:**
+- Admin privileges assigned
+- Special privileges granted (SeDebugPrivilege, SeBackupPrivilege)
+
+**Key Indicators:**
+- Event ID: 4672 (Special Privileges Assigned)
+- User: administrator
+- Time: Around 10:05
+
+**MITRE ATT&CK:** T1078 - Valid Accounts
+
+**Question:** What privileges were granted to the attacker?
+
+---
+
+### Phase 4: Reconnaissance (Discovery)
+**What to look for:**
+- Command execution: whoami, net user, net group
+- Sysmon Event ID 1 (Process Creation)
+- Suspicious command-line arguments
+
+**Key Indicators:**
+- Event ID: 1 (Sysmon Process Creation)
+- Commands: whoami /all, net user /domain, net group "Domain Admins" /domain
+- Time: Around 10:07
+
+**MITRE ATT&CK:** T1087 - Account Discovery
+
+**Question:** What information was the attacker gathering?
+
+---
+
+### Phase 5: Lateral Movement Preparation
+**What to look for:**
+- SMB share access (C$ admin share)
+- Network file system access
+
+**Key Indicators:**
+- Event ID: 5140 (Network Share Access)
+- Share: \\*\C$
+- User: administrator
+- Time: Around 10:10
+
+**MITRE ATT&CK:** T1021.002 - SMB/Windows Admin Shares
+
+**Question:** What share did the attacker access?
+
+---
+
+### Phase 6: Data Collection
+**What to look for:**
+- Archive creation (rar.exe, 7z.exe)
+- File creation in suspicious locations
+- Sysmon Event ID 11 (File Created)
+
+**Key Indicators:**
+- Event ID: 1 (Process: rar.exe)
+- Event ID: 11 (File: data.rar)
+- Location: C:\Temp\data.rar
+- Time: Around 10:13
+
+**MITRE ATT&CK:** T1560 - Archive Collected Data
+
+**Question:** What file was created and where?
+
+---
+
+### Phase 7: Exfiltration
+**What to look for:**
+- Outbound network connections to suspicious IPs
+- Sysmon Event ID 3 (Network Connection)
+- Non-standard destination IPs
+
+**Key Indicators:**
+- Event ID: 3 (Network Connection)
+- Destination IP: 185.220.101.45 (Suspicious - Tor exit node range)
+- Port: 443
+- Time: Around 10:15
+
+**MITRE ATT&CK:** T1041 - Exfiltration Over C2 Channel
+
+**Question:** Where was the data sent?
+
+---
+
+## Normal Activity (False Positives)
+
+These are LEGITIMATE events you should IGNORE:
+
+1. **Service Starts** (Event ID 7036)
+   - Windows Defender, DNS Client, Print Spooler
+   - These are normal system services
+
+2. **Legitimate User Logins** (Event ID 4624)
+   - john.smith, sarah.jones, mike.wilson, emily.davis, david.brown
+   - These are regular employees logging in
+
+3. **Normal Applications** (Sysmon Event ID 1)
+   - Chrome, Outlook, Notepad, Calculator, Excel
+   - Standard business applications
+
+4. **Service Account Activity**
+   - svc_backup (Logon Type 5 = Service)
+   - Automated backup processes
+
+---
+
+## Complete Attack Timeline
+
+**10:01 - 10:03** → Brute Force Attack (4x failed logins)
+**10:04** → Successful Login (administrator compromised)
+**10:05** → Admin Privileges Assigned
+**10:07** → Reconnaissance Commands (whoami, net user, net group)
+**10:10** → SMB Share Access (C$ admin share)
+**10:13** → Data Archive Created (data.rar)
+**10:15** → Data Exfiltration (to 185.220.101.45)
+
+---
+
+## Your Tasks
+
+1. **Identify** all malicious events in the timeline
+2. **Flag** each event with appropriate severity (LOW/MEDIUM/HIGH/CRITICAL)
+3. **Investigate** the attack chain by clicking on alerts
+4. **Reconstruct** the full attack timeline
+5. **Contain** the threat using appropriate actions:
+   - Isolate Host from Network
+   - Disable Compromised Account
+   - Block Source IP Address
+
+---
+
+## Severity Guidelines
+
+**CRITICAL:**
+- Admin privilege escalation
+- Data exfiltration
+- Archive creation of sensitive data
+
+**HIGH:**
+- Successful login after brute force
+- SMB admin share access
+- Reconnaissance commands
+
+**MEDIUM:**
+- Multiple failed login attempts
+
+**LOW:**
+- Single failed login (could be typo)
+
+---
+
+## Success Criteria
+
+You have successfully completed the investigation when you can answer:
+
+1. What was the initial attack vector? (Brute Force)
+2. What account was compromised? (administrator)
+3. What IP address was the attacker using? (192.168.1.105)
+4. What data was stolen? (Documents archived in data.rar)
+5. Where was the data sent? (185.220.101.45)
+6. What containment actions should be taken?
+
+---
+
+## Pro Tips
+
+- Sort events by time to see the sequence
+- Look for patterns (same IP, same user, same timeframe)
+- Legitimate users don't run recon commands
+- Archive creation + outbound traffic = data theft
+- Tor IP ranges (185.220.x.x) are suspicious
+
+---
+
+Good luck, Analyst. The company is counting on you.

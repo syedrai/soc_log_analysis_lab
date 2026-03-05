@@ -1,0 +1,295 @@
+# SCENARIO 2: RANSOMWARE ATTACK
+# Host: WKS-FIN02.corp.local
+# Attack Duration: ~10 minutes (09:15 - 09:25)
+
+========================================
+ATTACK TIMELINE (What Students Should Discover)
+========================================
+
+Phase 1: Initial Compromise (09:15-09:16)
+------------------------------------------
+• Event ID: 4625 (Failed Login) - 1 attempt
+• Target: admin account
+• Source IP: 203.0.113.45 (External IP)
+
+• Event ID: 4624 (Successful Login)
+• User: jsmith (compromised user account)
+• Source IP: 203.0.113.45
+• Logon Type: 3 (Network)
+
+What to look for:
+- Failed login on admin account (reconnaissance)
+- Successful login on regular user account
+- External IP address (203.0.113.45)
+- Network logon indicates remote access
+
+Phase 2: Privilege Escalation (09:16)
+--------------------------------------
+• Event ID: 4672 (Special Privileges Assigned)
+• User: jsmith
+• Privileges: SeBackupPrivilege, SeRestorePrivilege
+• MITRE: T1078 - Valid Accounts
+
+What to look for:
+- Backup/Restore privileges assigned
+- Allows access to all files regardless of permissions
+- Compromised regular user with elevated rights
+
+Phase 3: Defense Evasion - Shadow Copy Deletion (09:16-09:17)
+--------------------------------------------------------------
+• Event ID: 1 (Process Creation)
+• Command: vssadmin delete shadows /all /quiet
+• User: CORP\jsmith
+• MITRE: T1490 - Inhibit System Recovery
+
+• Event ID: 7036 (Service State Change)
+• Service: Volume Shadow Copy
+• State: stopped
+
+What to look for:
+- Shadow copy deletion command
+- Prevents file recovery from backups
+- Classic ransomware preparation technique
+- Volume Shadow Copy service stopped
+
+Phase 4: Defense Evasion - Backup Deletion (09:17)
+---------------------------------------------------
+• Event ID: 1 (Process Creation)
+• Command: wbadmin delete catalog -quiet
+• User: CORP\jsmith
+• MITRE: T1490 - Inhibit System Recovery
+
+What to look for:
+- Windows backup catalog deletion
+- Removes backup recovery points
+- Further prevents system restoration
+
+Phase 5: Malware Execution (09:17-09:18)
+-----------------------------------------
+• Event ID: 1 (Process Creation)
+• Image: C:\Users\jsmith\AppData\Local\Temp\encrypt.exe
+• Command: encrypt.exe --target C:\Users --key 0x4f3a2b1c
+• User: CORP\jsmith
+• MITRE: T1486 - Data Encrypted for Impact
+
+What to look for:
+- Suspicious executable in Temp directory
+- Encryption parameters in command line
+- Targeting user directories
+- Unknown/unsigned binary
+
+Phase 6: File Encryption (09:18)
+---------------------------------
+• Event ID: 11 (File Created)
+• File: C:\Users\jsmith\Documents\report.docx.locked
+• Process: encrypt.exe
+• MITRE: T1486 - Data Encrypted for Impact
+
+• Event ID: 11 (File Created)
+• File: C:\Users\jsmith\Desktop\RANSOM_NOTE.txt
+• Process: encrypt.exe
+
+What to look for:
+- Files with .locked extension
+- Ransom note creation (RANSOM_NOTE.txt)
+- Mass file modifications
+- Original files being replaced
+
+Phase 7: Command & Control (09:19)
+-----------------------------------
+• Event ID: 3 (Network Connection)
+• Source: WKS-FIN02.corp.local
+• Destination IP: 198.51.100.77 (C2 server)
+• Port: 8443
+• Process: encrypt.exe
+• MITRE: T1071 - Application Layer Protocol
+
+What to look for:
+- Outbound connection from malware
+- Non-standard port (8443)
+- External IP communication
+- Likely reporting encryption success or requesting payment info
+
+Phase 8: SMB Lateral Movement Attempt (09:18)
+----------------------------------------------
+• Event ID: 5140 (Network Share Access)
+• Share: \\*\C$
+• User: jsmith
+• Source IP: 203.0.113.45
+• MITRE: T1021.002 - SMB/Windows Admin Shares
+
+What to look for:
+- Attempt to spread to other systems
+- Administrative share access
+- Same compromised account
+- Potential for network-wide infection
+
+========================================
+KEY INDICATORS OF COMPROMISE (IoCs)
+========================================
+
+Network Indicators:
+• Attacker IP: 203.0.113.45
+• C2 Server IP: 198.51.100.77
+• C2 Port: 8443
+
+Host Indicators:
+• Compromised Account: jsmith
+• Malware: C:\Users\jsmith\AppData\Local\Temp\encrypt.exe
+• Encrypted Files: *.locked extension
+• Ransom Note: RANSOM_NOTE.txt
+• Encryption Key: 0x4f3a2b1c (in command line)
+
+Behavioral Indicators:
+• Shadow copy deletion
+• Backup catalog deletion
+• Mass file encryption
+• Ransom note deployment
+• C2 communication
+
+========================================
+NOISE EVENTS (False Positives to Ignore)
+========================================
+
+Normal User Activity:
+• User: mwilson - Legitimate login at 09:30
+• User: backup_svc - Service account login at 09:20
+• Logon Type 2 (Interactive) - Console logins
+• Logon Type 5 (Service) - Service accounts
+
+Normal Processes:
+• notepad.exe - Opening budget.xlsx (mwilson)
+• chrome.exe - Web browsing to mail.google.com
+• Normal business applications
+
+System Services:
+• Windows Update - running
+• Windows Defender - running
+• Print Spooler - running
+• Event ID 7036 - Normal service state changes
+
+========================================
+INVESTIGATION CHECKLIST
+========================================
+
+[ ] Identify initial access (compromised jsmith account)
+[ ] Note attacker source IP (203.0.113.45)
+[ ] Detect privilege escalation (Event 4672)
+[ ] Find shadow copy deletion (vssadmin command)
+[ ] Find backup deletion (wbadmin command)
+[ ] Identify ransomware executable (encrypt.exe)
+[ ] Locate encrypted files (.locked extension)
+[ ] Find ransom note (RANSOM_NOTE.txt)
+[ ] Identify C2 communication (198.51.100.77:8443)
+[ ] Check for lateral movement (SMB C$ access)
+[ ] Calculate attack duration (09:15 to 09:25 = 10 minutes)
+[ ] Map to MITRE ATT&CK framework
+
+========================================
+RECOMMENDED CONTAINMENT ACTIONS
+========================================
+
+CRITICAL - Immediate Actions:
+1. Isolate Host from Network - PRIORITY #1 to prevent spread
+2. Terminate Malicious Process - Kill encrypt.exe immediately
+3. Disable Compromised Account - Lock jsmith account
+4. Block Source IP Address - Firewall rule for 203.0.113.45
+5. Block C2 IP Address - Firewall rule for 198.51.100.77
+
+Investigation Actions:
+1. Preserve evidence - Export all logs before cleanup
+2. Identify encryption scope - How many files affected?
+3. Check network for spread - Scan other hosts for encrypt.exe
+4. Analyze malware sample - Submit encrypt.exe to sandbox
+5. Contact jsmith - Determine how account was compromised
+6. Escalate to L2 - Ransomware requires senior analyst + management
+
+Recovery Actions:
+1. DO NOT pay ransom
+2. Restore from backups (if available and clean)
+3. Reimage affected system
+4. Reset jsmith password
+5. Scan entire network for IoCs
+6. Implement email filtering (likely phishing vector)
+7. Deploy EDR/AV updates
+
+Network-Wide Actions:
+1. Search for encrypt.exe on all systems
+2. Block 198.51.100.77 at perimeter firewall
+3. Monitor for .locked file extensions
+4. Check for RANSOM_NOTE.txt on file shares
+5. Alert all users about potential phishing
+
+========================================
+MITRE ATT&CK MAPPING
+========================================
+
+Tactic: Initial Access
+• T1078 - Valid Accounts (compromised jsmith)
+
+Tactic: Privilege Escalation
+• T1078 - Valid Accounts
+
+Tactic: Defense Evasion
+• T1490 - Inhibit System Recovery (shadow copy deletion)
+• T1490 - Inhibit System Recovery (backup deletion)
+
+Tactic: Impact
+• T1486 - Data Encrypted for Impact
+
+Tactic: Command and Control
+• T1071 - Application Layer Protocol
+
+Tactic: Lateral Movement
+• T1021.002 - SMB/Windows Admin Shares
+
+========================================
+CRITICAL DIFFERENCES FROM SCENARIO 1
+========================================
+
+Scenario 1 (Data Exfiltration):
+• Goal: Steal data
+• Stealthy reconnaissance
+• Data archiving and exfiltration
+• Longer attack duration (14 min)
+
+Scenario 2 (Ransomware):
+• Goal: Encrypt data for ransom
+• Destructive actions
+• Defense evasion (backup deletion)
+• Faster attack (10 min)
+• More urgent containment needed
+
+========================================
+SUCCESS CRITERIA
+========================================
+
+Students should be able to:
+✓ Identify ransomware attack pattern
+✓ Recognize defense evasion techniques
+✓ Flag shadow copy and backup deletion as critical
+✓ Identify malware execution (encrypt.exe)
+✓ Locate encrypted files and ransom note
+✓ Extract all IoCs (IPs, accounts, files, processes)
+✓ Map events to MITRE ATT&CK techniques
+✓ Prioritize immediate isolation and containment
+✓ Explain why this is more urgent than data exfiltration
+✓ Recommend recovery without paying ransom
+
+========================================
+KEY LEARNING POINTS
+========================================
+
+1. Ransomware moves FAST - immediate containment critical
+2. Shadow copy deletion = major red flag
+3. Backup deletion = attacker knows what they're doing
+4. .locked files and ransom notes = obvious indicators
+5. Network isolation prevents spread to other systems
+6. Never pay ransom - no guarantee of decryption
+7. Backups are your best defense
+8. This attack could have been prevented with:
+   - MFA on accounts
+   - Email filtering (phishing prevention)
+   - EDR/AV detection
+   - Backup protection
+   - Least privilege (jsmith shouldn't have SeBackupPrivilege)

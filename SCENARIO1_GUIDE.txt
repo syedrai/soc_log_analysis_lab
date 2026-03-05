@@ -1,0 +1,219 @@
+# SCENARIO 1: DATA EXFILTRATION ATTACK
+# Host: SRV-DC01.corp.local
+# Attack Duration: ~14 minutes (10:01 - 10:15)
+
+========================================
+ATTACK TIMELINE (What Students Should Discover)
+========================================
+
+Phase 1: Initial Access - Brute Force (10:01-10:03)
+----------------------------------------------------
+• Event ID: 4625 (Failed Login) - 4 attempts
+• Target: administrator account
+• Source IP: 192.168.1.105
+• MITRE: T1110 - Brute Force
+
+What to look for:
+- Multiple failed login attempts in short time window
+- Same source IP across all attempts
+- Targeting privileged account (administrator)
+
+Phase 2: Successful Compromise (10:04)
+---------------------------------------
+• Event ID: 4624 (Successful Login)
+• User: administrator
+• Source IP: 192.168.1.105 (same as brute force)
+• Logon Type: 3 (Network)
+
+What to look for:
+- Successful login immediately after failed attempts
+- Same source IP as brute force attempts
+- Network logon type indicates remote access
+
+Phase 3: Privilege Escalation (10:05)
+--------------------------------------
+• Event ID: 4672 (Special Privileges Assigned)
+• User: administrator
+• Privileges: SeDebugPrivilege, SeBackupPrivilege
+• MITRE: T1078 - Valid Accounts
+
+What to look for:
+- High-privilege tokens assigned
+- SeBackupPrivilege allows file system access
+- SeDebugPrivilege allows process manipulation
+
+Phase 4: Reconnaissance (10:07)
+--------------------------------
+• Event ID: 1 (Sysmon Process Creation)
+• Commands executed:
+  - whoami /all
+  - net user /domain
+  - net group "Domain Admins" /domain
+• User: CORP\administrator
+• MITRE: T1087 - Account Discovery
+
+What to look for:
+- Enumeration commands (whoami, net user, net group)
+- Domain reconnaissance activity
+- Commands executed by recently compromised account
+
+Phase 5: Lateral Movement Prep (10:10)
+---------------------------------------
+• Event ID: 5140 (Network Share Access)
+• Share: \\*\C$ (admin share)
+• User: administrator
+• Source IP: 192.168.1.105
+• MITRE: T1021.002 - SMB/Windows Admin Shares
+
+What to look for:
+- Access to administrative shares (C$)
+- Same attacker IP
+- File system enumeration via SMB
+
+Phase 6: Data Collection (10:13)
+---------------------------------
+• Event ID: 1 (Process Creation) - rar.exe command
+• Event ID: 11 (File Created) - C:\Temp\data.rar
+• Target: User documents
+• User: CORP\administrator
+• MITRE: T1560 - Archive Collected Data
+
+What to look for:
+- Archiving tool execution (rar.exe)
+- Suspicious file creation in Temp directory
+- Large archive file (.rar extension)
+
+Phase 7: Exfiltration (10:15)
+------------------------------
+• Event ID: 3 (Network Connection)
+• Source: SRV-DC01.corp.local
+• Destination IP: 185.220.101.45 (Tor exit node range)
+• Port: 443 (HTTPS)
+• Process: rar.exe or cmd.exe
+• MITRE: T1041 - Exfiltration Over C2 Channel
+
+What to look for:
+- Outbound connection to suspicious IP
+- Encrypted channel (port 443)
+- Connection from archiving process
+- External IP not in corporate range
+
+========================================
+KEY INDICATORS OF COMPROMISE (IoCs)
+========================================
+
+Network Indicators:
+• Attacker IP: 192.168.1.105
+• Exfiltration IP: 185.220.101.45
+• Port: 443
+
+Host Indicators:
+• Compromised Account: administrator
+• Malicious File: C:\Temp\data.rar
+• Suspicious Processes: rar.exe, cmd.exe
+
+Behavioral Indicators:
+• Multiple failed logins followed by success
+• Reconnaissance commands
+• Administrative share access
+• Data archiving
+• Outbound connection to external IP
+
+========================================
+NOISE EVENTS (False Positives to Ignore)
+========================================
+
+Normal User Activity:
+• Legitimate logins: john.smith, sarah.jones, mike.wilson, emily.davis, david.brown
+• Service account: svc_backup
+• Logon Type 2 (Interactive) and Type 5 (Service)
+
+Normal Processes:
+• Chrome.exe - Web browsing
+• Outlook.exe - Email client
+• Notepad.exe - Text editing
+• Calc.exe - Calculator
+• Excel.exe - Spreadsheet work
+
+System Services:
+• Windows Defender - Antivirus
+• DNS Client - Name resolution
+• Print Spooler - Printing
+• Windows Update - System updates
+• Event ID 7036 - Service state changes
+
+========================================
+INVESTIGATION CHECKLIST
+========================================
+
+[ ] Identify initial access method (brute force)
+[ ] Confirm compromised account (administrator)
+[ ] Note attacker source IP (192.168.1.105)
+[ ] Identify privilege escalation (Event 4672)
+[ ] Detect reconnaissance commands (whoami, net user, net group)
+[ ] Find lateral movement attempts (SMB C$ access)
+[ ] Locate data collection activity (rar.exe, data.rar)
+[ ] Identify exfiltration destination (185.220.101.45)
+[ ] Calculate attack duration (10:01 to 10:15 = 14 minutes)
+[ ] Map to MITRE ATT&CK framework
+
+========================================
+RECOMMENDED CONTAINMENT ACTIONS
+========================================
+
+Immediate Actions:
+1. Isolate Host from Network - Prevent further exfiltration
+2. Disable Compromised Account - Lock administrator account
+3. Block Source IP Address - Firewall rule for 192.168.1.105
+4. Block Exfiltration IP - Firewall rule for 185.220.101.45
+5. Terminate Malicious Process - Kill any running rar.exe
+
+Investigation Actions:
+1. Preserve evidence - Export all logs
+2. Analyze data.rar contents - Determine what was stolen
+3. Check other hosts - Look for lateral movement
+4. Review administrator account usage - Find legitimate owner
+5. Escalate to L2 - Complex incident requiring senior analyst
+
+Recovery Actions:
+1. Reset administrator password
+2. Review and revoke active sessions
+3. Scan for persistence mechanisms
+4. Restore from backup if needed
+5. Implement additional monitoring
+
+========================================
+MITRE ATT&CK MAPPING
+========================================
+
+Tactic: Initial Access
+• T1110 - Brute Force
+
+Tactic: Privilege Escalation
+• T1078 - Valid Accounts
+
+Tactic: Discovery
+• T1087 - Account Discovery
+
+Tactic: Lateral Movement
+• T1021.002 - SMB/Windows Admin Shares
+
+Tactic: Collection
+• T1560 - Archive Collected Data
+
+Tactic: Exfiltration
+• T1041 - Exfiltration Over C2 Channel
+
+========================================
+SUCCESS CRITERIA
+========================================
+
+Students should be able to:
+✓ Identify all 7 phases of the attack
+✓ Correctly flag 7-10 malicious events
+✓ Distinguish attack events from normal activity
+✓ Reconstruct complete attack timeline
+✓ Extract all IoCs (IPs, accounts, files)
+✓ Map events to MITRE ATT&CK techniques
+✓ Recommend appropriate containment actions
+✓ Explain attack methodology and impact

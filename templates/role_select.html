@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>SOC Simulator - Scenario Selection</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+background:#1e1e1e;
+font-family:Arial, sans-serif;
+color:#fff;
+display:flex;
+align-items:center;
+justify-content:center;
+height:100vh;
+}
+.container{text-align:center;}
+h1{font-size:32px;margin-bottom:40px;}
+.role-cards{display:flex;gap:40px;justify-content:center;}
+.role-card{
+background:#2d2d2d;
+border:2px solid #444;
+padding:40px;
+width:300px;
+cursor:pointer;
+transition:all 0.3s;
+}
+.role-card:hover{
+background:#3d3d3d;
+border-color:#007bff;
+transform:translateY(-5px);
+}
+.role-card h2{font-size:24px;margin-bottom:15px;color:#007bff;}
+.role-card p{color:#aaa;font-size:14px;line-height:1.6;}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>SOC Training Simulator - Select Attack Scenario</h1>
+<div class="role-cards">
+<div class="role-card" onclick="selectScenario('scenario1')">
+<h2>🎯 Scenario 1</h2>
+<p><strong>Data Exfiltration Attack</strong></p>
+<p style="margin-top:10px;">Host: SRV-DC01.corp.local</p>
+</div>
+<div class="role-card" onclick="selectScenario('scenario2')">
+<h2>🔒 Scenario 2</h2>
+<p><strong>Ransomware Attack</strong></p>
+<p style="margin-top:10px;">Host: WKS-FIN02.corp.local</p>
+</div>
+</div>
+</div>
+<script>
+function selectScenario(scenario){
+window.location.href = '/' + scenario;
+}
+</script>
+</body>
+</html>

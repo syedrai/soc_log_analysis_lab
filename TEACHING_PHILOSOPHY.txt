@@ -1,0 +1,71 @@
+# Important Teaching Note
+
+## Philosophy Change
+
+This simulator has been modified to emphasize **analyst-driven investigation** instead of automated detection.
+
+### What Changed
+
+**BEFORE:**
+- System automatically detected attacks
+- Alerts appeared in the left panel automatically
+- MITRE tags shown on every suspicious event
+- Incident report generated automatically
+
+**NOW:**
+- Students must analyze raw logs themselves
+- Students manually flag suspicious events
+- No automatic alerts or hints
+- Investigation questions instead of answers
+
+### Why This Matters
+
+**Quote to tell students:**
+
+"Logs are evidence. Alerts are conclusions. Analysts are the ones who turn evidence into conclusions."
+
+### Teaching Approach
+
+1. **Let them struggle initially** - This is intentional
+2. **Don't give hints too early** - Let them discover patterns
+3. **Ask guiding questions** - "What do you notice about these timestamps?"
+4. **Celebrate discoveries** - When someone spots the brute force, acknowledge it
+
+### The Moment You're Looking For
+
+When the room gets quiet because everyone realizes they have to actually think.
+
+Then someone notices a pattern.
+
+Then others start digging.
+
+That's when learning happens.
+
+### Common Student Questions
+
+**"How do I know what's suspicious?"**
+Answer: "What looks different from normal activity? What would you do if you were an attacker?"
+
+**"Should I flag this event?"**
+Answer: "What's your reasoning? Better to flag and be wrong than miss a real threat."
+
+**"Is this the attack?"**
+Answer: "What evidence supports that? What else could it be?"
+
+### Success Criteria
+
+Students successfully learned if they can:
+- Identify patterns in raw logs
+- Explain their reasoning for flagging events
+- Reconstruct the attack timeline themselves
+- Justify their containment decisions
+
+### The Real Goal
+
+Not to teach them what Event ID 4625 means.
+
+But to teach them how to **think like an analyst**.
+
+---
+
+Good luck with the lab.

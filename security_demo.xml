@@ -1,0 +1,261 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Events>
+
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+<System>
+<Provider Name="Microsoft-Windows-Security-Auditing"/>
+<EventID>4624</EventID>
+<TimeCreated SystemTime="2024-01-15T09:45:10.111111Z"/>
+<EventRecordID>1001</EventRecordID>
+<Channel>Security</Channel>
+<Computer>SRV-DC01.corp.local</Computer>
+</System>
+<EventData>
+<Data Name="TargetUserName">john.smith</Data>
+<Data Name="IpAddress">192.168.1.45</Data>
+<Data Name="LogonType">10</Data>
+</EventData>
+</Event>
+
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+<System>
+<Provider Name="Microsoft-Windows-Security-Auditing"/>
+<EventID>4624</EventID>
+<TimeCreated SystemTime="2024-01-15T09:48:22.222222Z"/>
+<EventRecordID>1002</EventRecordID>
+<Channel>Security</Channel>
+<Computer>SRV-DC01.corp.local</Computer>
+</System>
+<EventData>
+<Data Name="TargetUserName">sarah.jones</Data>
+<Data Name="IpAddress">192.168.1.67</Data>
+<Data Name="LogonType">10</Data>
+</EventData>
+</Event>
+
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+<System>
+<Provider Name="Microsoft-Windows-Security-Auditing"/>
+<EventID>4634</EventID>
+<TimeCreated SystemTime="2024-01-15T09:52:15.333333Z"/>
+<EventRecordID>1003</EventRecordID>
+<Channel>Security</Channel>
+<Computer>SRV-DC01.corp.local</Computer>
+</System>
+<EventData>
+<Data Name="TargetUserName">john.smith</Data>
+<Data Name="LogonType">10</Data>
+</EventData>
+</Event>
+
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+<System>
+<Provider Name="Microsoft-Windows-Security-Auditing"/>
+<EventID>4625</EventID>
+<TimeCreated SystemTime="2024-01-15T10:01:12.444444Z"/>
+<EventRecordID>1004</EventRecordID>
+<Channel>Security</Channel>
+<Computer>SRV-DC01.corp.local</Computer>
+</System>
+<EventData>
+<Data Name="TargetUserName">administrator</Data>
+<Data Name="IpAddress">192.168.1.105</Data>
+<Data Name="LogonType">3</Data>
+<Data Name="FailureReason">Bad password</Data>
+</EventData>
+</Event>
+
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+<System>
+<Provider Name="Microsoft-Windows-Security-Auditing"/>
+<EventID>4625</EventID>
+<TimeCreated SystemTime="2024-01-15T10:01:45.555555Z"/>
+<EventRecordID>1005</EventRecordID>
+<Channel>Security</Channel>
+<Computer>SRV-DC01.corp.local</Computer>
+</System>
+<EventData>
+<Data Name="TargetUserName">administrator</Data>
+<Data Name="IpAddress">192.168.1.105</Data>
+<Data Name="LogonType">3</Data>
+<Data Name="FailureReason">Bad password</Data>
+</EventData>
+</Event>
+
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+<System>
+<Provider Name="Microsoft-Windows-Security-Auditing"/>
+<EventID>4625</EventID>
+<TimeCreated SystemTime="2024-01-15T10:02:18.666666Z"/>
+<EventRecordID>1006</EventRecordID>
+<Channel>Security</Channel>
+<Computer>SRV-DC01.corp.local</Computer>
+</System>
+<EventData>
+<Data Name="TargetUserName">administrator</Data>
+<Data Name="IpAddress">192.168.1.105</Data>
+<Data Name="LogonType">3</Data>
+<Data Name="FailureReason">Bad password</Data>
+</EventData>
+</Event>
+
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+<System>
+<Provider Name="Microsoft-Windows-Security-Auditing"/>
+<EventID>4625</EventID>
+<TimeCreated SystemTime="2024-01-15T10:02:52.777777Z"/>
+<EventRecordID>1007</EventRecordID>
+<Channel>Security</Channel>
+<Computer>SRV-DC01.corp.local</Computer>
+</System>
+<EventData>
+<Data Name="TargetUserName">administrator</Data>
+<Data Name="IpAddress">192.168.1.105</Data>
+<Data Name="LogonType">3</Data>
+<Data Name="FailureReason">Bad password</Data>
+</EventData>
+</Event>
+
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+<System>
+<Provider Name="Microsoft-Windows-Security-Auditing"/>
+<EventID>4624</EventID>
+<TimeCreated SystemTime="2024-01-15T10:03:15.888888Z"/>
+<EventRecordID>1008</EventRecordID>
+<Channel>Security</Channel>
+<Computer>SRV-DC01.corp.local</Computer>
+</System>
+<EventData>
+<Data Name="TargetUserName">mike.wilson</Data>
+<Data Name="IpAddress">192.168.1.89</Data>
+<Data Name="LogonType">10</Data>
+</EventData>
+</Event>
+
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+<System>
+<Provider Name="Microsoft-Windows-Security-Auditing"/>
+<EventID>4624</EventID>
+<TimeCreated SystemTime="2024-01-15T10:04:32.999999Z"/>
+<EventRecordID>1009</EventRecordID>
+<Channel>Security</Channel>
+<Computer>SRV-DC01.corp.local</Computer>
+</System>
+<EventData>
+<Data Name="TargetUserName">administrator</Data>
+<Data Name="IpAddress">192.168.1.105</Data>
+<Data Name="LogonType">3</Data>
+<Data Name="LogonId">0x3e7</Data>
+</EventData>
+</Event>
+
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+<System>
+<Provider Name="Microsoft-Windows-Security-Auditing"/>
+<EventID>4672</EventID>
+<TimeCreated SystemTime="2024-01-15T10:05:10.101010Z"/>
+<EventRecordID>1010</EventRecordID>
+<Channel>Security</Channel>
+<Computer>SRV-DC01.corp.local</Computer>
+</System>
+<EventData>
+<Data Name="SubjectUserName">administrator</Data>
+<Data Name="PrivilegeList">SeDebugPrivilege SeBackupPrivilege</Data>
+</EventData>
+</Event>
+
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+<System>
+<Provider Name="Microsoft-Windows-Security-Auditing"/>
+<EventID>4624</EventID>
+<TimeCreated SystemTime="2024-01-15T10:06:45.121212Z"/>
+<EventRecordID>1011</EventRecordID>
+<Channel>Security</Channel>
+<Computer>SRV-DC01.corp.local</Computer>
+</System>
+<EventData>
+<Data Name="TargetUserName">svc_backup</Data>
+<Data Name="IpAddress">192.168.1.50</Data>
+<Data Name="LogonType">5</Data>
+</EventData>
+</Event>
+
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+<System>
+<Provider Name="Microsoft-Windows-Security-Auditing"/>
+<EventID>4634</EventID>
+<TimeCreated SystemTime="2024-01-15T10:08:20.131313Z"/>
+<EventRecordID>1012</EventRecordID>
+<Channel>Security</Channel>
+<Computer>SRV-DC01.corp.local</Computer>
+</System>
+<EventData>
+<Data Name="TargetUserName">sarah.jones</Data>
+<Data Name="LogonType">10</Data>
+</EventData>
+</Event>
+
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+<System>
+<Provider Name="Microsoft-Windows-Security-Auditing"/>
+<EventID>5140</EventID>
+<TimeCreated SystemTime="2024-01-15T10:10:45.141414Z"/>
+<EventRecordID>1013</EventRecordID>
+<Channel>Security</Channel>
+<Computer>SRV-DC01.corp.local</Computer>
+</System>
+<EventData>
+<Data Name="SubjectUserName">administrator</Data>
+<Data Name="ShareName">\\*\C$</Data>
+<Data Name="IpAddress">192.168.1.105</Data>
+</EventData>
+</Event>
+
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+<System>
+<Provider Name="Microsoft-Windows-Security-Auditing"/>
+<EventID>4624</EventID>
+<TimeCreated SystemTime="2024-01-15T10:11:30.151515Z"/>
+<EventRecordID>1014</EventRecordID>
+<Channel>Security</Channel>
+<Computer>SRV-DC01.corp.local</Computer>
+</System>
+<EventData>
+<Data Name="TargetUserName">emily.davis</Data>
+<Data Name="IpAddress">192.168.1.72</Data>
+<Data Name="LogonType">10</Data>
+</EventData>
+</Event>
+
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+<System>
+<Provider Name="Microsoft-Windows-Security-Auditing"/>
+<EventID>4624</EventID>
+<TimeCreated SystemTime="2024-01-15T10:14:10.161616Z"/>
+<EventRecordID>1015</EventRecordID>
+<Channel>Security</Channel>
+<Computer>SRV-DC01.corp.local</Computer>
+</System>
+<EventData>
+<Data Name="TargetUserName">david.brown</Data>
+<Data Name="IpAddress">192.168.1.93</Data>
+<Data Name="LogonType">10</Data>
+</EventData>
+</Event>
+
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+<System>
+<Provider Name="Microsoft-Windows-Security-Auditing"/>
+<EventID>4634</EventID>
+<TimeCreated SystemTime="2024-01-15T10:16:50.171717Z"/>
+<EventRecordID>1016</EventRecordID>
+<Channel>Security</Channel>
+<Computer>SRV-DC01.corp.local</Computer>
+</System>
+<EventData>
+<Data Name="TargetUserName">mike.wilson</Data>
+<Data Name="LogonType">10</Data>
+</EventData>
+</Event>
+
+</Events>

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<Events>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+<System>
+<EventID>7036</EventID>
+<TimeCreated SystemTime="2024-01-15T09:00:00.000Z"/>
+<Computer>WKS-FIN02.corp.local</Computer>
+<Channel>System</Channel>
+</System>
+<EventData>
+<Data Name="param1">Windows Update</Data>
+<Data Name="param2">running</Data>
+</EventData>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+<System>
+<EventID>7036</EventID>
+<TimeCreated SystemTime="2024-01-15T09:10:00.000Z"/>
+<Computer>WKS-FIN02.corp.local</Computer>
+<Channel>System</Channel>
+</System>
+<EventData>
+<Data Name="param1">Windows Defender</Data>
+<Data Name="param2">running</Data>
+</EventData>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+<System>
+<EventID>7036</EventID>
+<TimeCreated SystemTime="2024-01-15T09:17:45.000Z"/>
+<Computer>WKS-FIN02.corp.local</Computer>
+<Channel>System</Channel>
+</System>
+<EventData>
+<Data Name="param1">Volume Shadow Copy</Data>
+<Data Name="param2">stopped</Data>
+</EventData>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+<System>
+<EventID>7036</EventID>
+<TimeCreated SystemTime="2024-01-15T09:20:00.000Z"/>
+<Computer>WKS-FIN02.corp.local</Computer>
+<Channel>System</Channel>
+</System>
+<EventData>
+<Data Name="param1">Print Spooler</Data>
+<Data Name="param2">running</Data>
+</EventData>
+</Event>
+</Events>

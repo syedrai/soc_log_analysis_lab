@@ -1,0 +1,158 @@
+# Future Enhancement: Role-Based Training System
+
+## Overview
+
+Add Mentor/Student role separation to create a controlled training environment.
+
+## Role Selection Screen
+
+On startup, users choose:
+- **Student Analyst** - Investigation mode
+- **Mentor/Instructor** - Scenario control mode
+
+## Mentor Dashboard Features
+
+### Scenario Control Panel
+- Start/Pause/Restart scenario
+- Adjust event streaming speed
+- View complete attack timeline
+- Monitor student activity in real-time
+
+### Student Activity Monitor
+Shows:
+- Events flagged by students
+- Investigation actions
+- Escalations
+- Containment decisions
+
+### Scenario Library
+Pre-built attack scenarios:
+- Phishing → Credential Abuse → Malware
+- Brute Force → Privilege Escalation → Data Exfiltration
+- Insider Threat → Data Collection → Backdoor
+- Ransomware Attack Chain
+
+## Student Dashboard (Current Implementation)
+
+Remains as-is:
+- Raw log monitoring
+- Manual alert flagging
+- Investigation tools
+- No automatic detection
+
+## Enhanced Attack Scenarios
+
+### Scenario 1: Phishing Attack
+1. Suspicious email activity
+2. Credential compromise
+3. External login
+4. Malware download (PowerShell/Certutil)
+5. Malware execution
+6. Persistence (scheduled task/service)
+7. Privilege escalation
+8. Data collection
+9. Exfiltration
+
+### Scenario 2: Insider Threat
+1. Normal user activity
+2. After-hours access
+3. Unusual file access patterns
+4. Large data archive creation
+5. USB device usage
+6. Data exfiltration to personal cloud
+
+### Scenario 3: Ransomware
+1. Phishing email
+2. Macro execution
+3. Ransomware download
+4. File encryption begins
+5. Ransom note creation
+6. Network propagation attempts
+
+## Implementation Notes
+
+### Backend Changes Needed
+- Role authentication system
+- Separate WebSocket channels for mentor/student
+- Scenario state management
+- Student action logging and broadcast to mentor
+
+### Frontend Changes Needed
+- Role selection screen
+- Mentor control panel UI
+- Real-time student activity feed
+- Scenario timeline visualization
+
+## Educational Benefits
+
+### For Students
+- Realistic investigation experience
+- No automatic hints
+- Learn pattern recognition
+- Practice decision-making under uncertainty
+
+### For Mentors
+- Monitor student progress
+- Identify learning gaps
+- Control scenario difficulty
+- Provide targeted guidance
+
+## Technical Architecture
+
+```
+┌─────────────────┐
+│  Role Selection │
+└────────┬────────┘
+         │
+    ┌────┴────┐
+    │         │
+┌───▼───┐ ┌──▼──────┐
+│Student│ │ Mentor  │
+│  Mode │ │  Mode   │
+└───┬───┘ └──┬──────┘
+    │        │
+    │   ┌────▼─────┐
+    │   │ Scenario │
+    │   │ Control  │
+    │   └────┬─────┘
+    │        │
+    └────┬───┘
+         │
+    ┌────▼────┐
+    │ Backend │
+    │ (Flask) │
+    └─────────┘
+```
+
+## Why This Matters
+
+Real SOC training requires:
+1. **Controlled scenarios** - Mentor decides what happens
+2. **Observation** - Mentor sees student reasoning
+3. **Gradual difficulty** - Start simple, increase complexity
+4. **Realistic noise** - Mix attacks with normal activity
+
+This role-based system transforms the simulator from a demo into a proper training platform.
+
+## Implementation Priority
+
+**Phase 1 (Current):**
+- ✓ Raw log streaming
+- ✓ Manual flagging
+- ✓ Investigation tools
+- ✓ No automatic detection
+
+**Phase 2 (Next):**
+- Role selection screen
+- Basic mentor dashboard
+- Student activity monitoring
+
+**Phase 3 (Future):**
+- Multiple attack scenarios
+- Scenario library
+- Advanced mentor controls
+- Performance analytics
+
+---
+
+Note: Current implementation focuses on Phase 1 - teaching students to analyze raw logs without automation. Role-based system is the logical next step for classroom deployment.

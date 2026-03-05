@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<Events>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+<System>
+<EventID>1</EventID>
+<TimeCreated SystemTime="2024-01-15T09:16:30.000Z"/>
+<Computer>WKS-FIN02.corp.local</Computer>
+<Channel>Microsoft-Windows-Sysmon/Operational</Channel>
+</System>
+<EventData>
+<Data Name="Image">C:\Windows\System32\cmd.exe</Data>
+<Data Name="CommandLine">cmd.exe /c vssadmin delete shadows /all /quiet</Data>
+<Data Name="User">CORP\jsmith</Data>
+</EventData>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+<System>
+<EventID>1</EventID>
+<TimeCreated SystemTime="2024-01-15T09:17:00.000Z"/>
+<Computer>WKS-FIN02.corp.local</Computer>
+<Channel>Microsoft-Windows-Sysmon/Operational</Channel>
+</System>
+<EventData>
+<Data Name="Image">C:\Windows\System32\wbadmin.exe</Data>
+<Data Name="CommandLine">wbadmin delete catalog -quiet</Data>
+<Data Name="User">CORP\jsmith</Data>
+</EventData>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+<System>
+<EventID>1</EventID>
+<TimeCreated SystemTime="2024-01-15T09:17:30.000Z"/>
+<Computer>WKS-FIN02.corp.local</Computer>
+<Channel>Microsoft-Windows-Sysmon/Operational</Channel>
+</System>
+<EventData>
+<Data Name="Image">C:\Users\jsmith\AppData\Local\Temp\encrypt.exe</Data>
+<Data Name="CommandLine">encrypt.exe --target C:\Users --key 0x4f3a2b1c</Data>
+<Data Name="User">CORP\jsmith</Data>
+</EventData>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+<System>
+<EventID>11</EventID>
+<TimeCreated SystemTime="2024-01-15T09:18:00.000Z"/>
+<Computer>WKS-FIN02.corp.local</Computer>
+<Channel>Microsoft-Windows-Sysmon/Operational</Channel>
+</System>
+<EventData>
+<Data Name="TargetFilename">C:\Users\jsmith\Documents\report.docx.locked</Data>
+<Data Name="Image">C:\Users\jsmith\AppData\Local\Temp\encrypt.exe</Data>
+</EventData>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+<System>
+<EventID>11</EventID>
+<TimeCreated SystemTime="2024-01-15T09:18:15.000Z"/>
+<Computer>WKS-FIN02.corp.local</Computer>
+<Channel>Microsoft-Windows-Sysmon/Operational</Channel>
+</System>
+<EventData>
+<Data Name="TargetFilename">C:\Users\jsmith\Desktop\RANSOM_NOTE.txt</Data>
+<Data Name="Image">C:\Users\jsmith\AppData\Local\Temp\encrypt.exe</Data>
+</EventData>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+<System>
+<EventID>3</EventID>
+<TimeCreated SystemTime="2024-01-15T09:19:00.000Z"/>
+<Computer>WKS-FIN02.corp.local</Computer>
+<Channel>Microsoft-Windows-Sysmon/Operational</Channel>
+</System>
+<EventData>
+<Data Name="Image">C:\Users\jsmith\AppData\Local\Temp\encrypt.exe</Data>
+<Data Name="DestinationIp">198.51.100.77</Data>
+<Data Name="DestinationPort">8443</Data>
+</EventData>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+<System>
+<EventID>1</EventID>
+<TimeCreated SystemTime="2024-01-15T09:22:00.000Z"/>
+<Computer>WKS-FIN02.corp.local</Computer>
+<Channel>Microsoft-Windows-Sysmon/Operational</Channel>
+</System>
+<EventData>
+<Data Name="Image">C:\Windows\System32\notepad.exe</Data>
+<Data Name="CommandLine">notepad.exe C:\Users\mwilson\Documents\budget.xlsx</Data>
+<Data Name="User">CORP\mwilson</Data>
+</EventData>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+<System>
+<EventID>1</EventID>
+<TimeCreated SystemTime="2024-01-15T09:25:00.000Z"/>
+<Computer>WKS-FIN02.corp.local</Computer>
+<Channel>Microsoft-Windows-Sysmon/Operational</Channel>
+</System>
+<EventData>
+<Data Name="Image">C:\Program Files\Google\Chrome\Application\chrome.exe</Data>
+<Data Name="CommandLine">chrome.exe https://mail.google.com</Data>
+<Data Name="User">CORP\mwilson</Data>
+</EventData>
+</Event>
+</Events>

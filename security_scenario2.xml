@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<Events>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+<System>
+<EventID>4624</EventID>
+<TimeCreated SystemTime="2024-01-15T09:00:12.000Z"/>
+<Computer>WKS-FIN02.corp.local</Computer>
+<Channel>Security</Channel>
+</System>
+<EventData>
+<Data Name="TargetUserName">jsmith</Data>
+<Data Name="IpAddress">192.168.1.88</Data>
+<Data Name="LogonType">10</Data>
+</EventData>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+<System>
+<EventID>4625</EventID>
+<TimeCreated SystemTime="2024-01-15T09:15:22.000Z"/>
+<Computer>WKS-FIN02.corp.local</Computer>
+<Channel>Security</Channel>
+</System>
+<EventData>
+<Data Name="TargetUserName">admin</Data>
+<Data Name="IpAddress">203.0.113.45</Data>
+<Data Name="FailureReason">Unknown user name or bad password</Data>
+</EventData>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+<System>
+<EventID>4624</EventID>
+<TimeCreated SystemTime="2024-01-15T09:16:05.000Z"/>
+<Computer>WKS-FIN02.corp.local</Computer>
+<Channel>Security</Channel>
+</System>
+<EventData>
+<Data Name="TargetUserName">jsmith</Data>
+<Data Name="IpAddress">203.0.113.45</Data>
+<Data Name="LogonType">3</Data>
+</EventData>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+<System>
+<EventID>4672</EventID>
+<TimeCreated SystemTime="2024-01-15T09:16:08.000Z"/>
+<Computer>WKS-FIN02.corp.local</Computer>
+<Channel>Security</Channel>
+</System>
+<EventData>
+<Data Name="SubjectUserName">jsmith</Data>
+<Data Name="PrivilegeList">SeBackupPrivilege SeRestorePrivilege</Data>
+</EventData>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+<System>
+<EventID>5140</EventID>
+<TimeCreated SystemTime="2024-01-15T09:18:30.000Z"/>
+<Computer>WKS-FIN02.corp.local</Computer>
+<Channel>Security</Channel>
+</System>
+<EventData>
+<Data Name="SubjectUserName">jsmith</Data>
+<Data Name="ShareName">\\*\C$</Data>
+<Data Name="IpAddress">203.0.113.45</Data>
+</EventData>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+<System>
+<EventID>4624</EventID>
+<TimeCreated SystemTime="2024-01-15T09:20:00.000Z"/>
+<Computer>WKS-FIN02.corp.local</Computer>
+<Channel>Security</Channel>
+</System>
+<EventData>
+<Data Name="TargetUserName">backup_svc</Data>
+<Data Name="IpAddress">192.168.1.10</Data>
+<Data Name="LogonType">5</Data>
+</EventData>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+<System>
+<EventID>4634</EventID>
+<TimeCreated SystemTime="2024-01-15T09:25:00.000Z"/>
+<Computer>WKS-FIN02.corp.local</Computer>
+<Channel>Security</Channel>
+</System>
+<EventData>
+<Data Name="TargetUserName">jsmith</Data>
+</EventData>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+<System>
+<EventID>4624</EventID>
+<TimeCreated SystemTime="2024-01-15T09:30:15.000Z"/>
+<Computer>WKS-FIN02.corp.local</Computer>
+<Channel>Security</Channel>
+</System>
+<EventData>
+<Data Name="TargetUserName">mwilson</Data>
+<Data Name="IpAddress">192.168.1.92</Data>
+<Data Name="LogonType">2</Data>
+</EventData>
+</Event>
+</Events>

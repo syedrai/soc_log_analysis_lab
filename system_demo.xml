@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Events>
+
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+<System>
+<Provider Name="Service Control Manager"/>
+<EventID>7036</EventID>
+<TimeCreated SystemTime="2024-01-15T09:45:00.111111Z"/>
+<EventRecordID>3001</EventRecordID>
+<Channel>System</Channel>
+<Computer>SRV-DC01.corp.local</Computer>
+</System>
+<EventData>
+<Data Name="Message">Windows Defender Antivirus Service started</Data>
+</EventData>
+</Event>
+
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+<System>
+<Provider Name="Service Control Manager"/>
+<EventID>7036</EventID>
+<TimeCreated SystemTime="2024-01-15T09:47:15.222222Z"/>
+<EventRecordID>3002</EventRecordID>
+<Channel>System</Channel>
+<Computer>SRV-DC01.corp.local</Computer>
+</System>
+<EventData>
+<Data Name="Message">DNS Client service started</Data>
+</EventData>
+</Event>
+
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+<System>
+<Provider Name="Service Control Manager"/>
+<EventID>7036</EventID>
+<TimeCreated SystemTime="2024-01-15T09:50:30.333333Z"/>
+<EventRecordID>3003</EventRecordID>
+<Channel>System</Channel>
+<Computer>SRV-DC01.corp.local</Computer>
+</System>
+<EventData>
+<Data Name="Message">Windows Update service started</Data>
+</EventData>
+</Event>
+
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+<System>
+<Provider Name="Service Control Manager"/>
+<EventID>7036</EventID>
+<TimeCreated SystemTime="2024-01-15T09:53:45.444444Z"/>
+<EventRecordID>3004</EventRecordID>
+<Channel>System</Channel>
+<Computer>SRV-DC01.corp.local</Computer>
+</System>
+<EventData>
+<Data Name="Message">Print Spooler service started</Data>
+</EventData>
+</Event>
+
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+<System>
+<Provider Name="Service Control Manager"/>
+<EventID>7036</EventID>
+<TimeCreated SystemTime="2024-01-15T09:57:00.555555Z"/>
+<EventRecordID>3005</EventRecordID>
+<Channel>System</Channel>
+<Computer>SRV-DC01.corp.local</Computer>
+</System>
+<EventData>
+<Data Name="Message">Windows Time service synchronized</Data>
+</EventData>
+</Event>
+
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+<System>
+<Provider Name="Service Control Manager"/>
+<EventID>7036</EventID>
+<TimeCreated SystemTime="2024-01-15T10:00:15.666666Z"/>
+<EventRecordID>3006</EventRecordID>
+<Channel>System</Channel>
+<Computer>SRV-DC01.corp.local</Computer>
+</System>
+<EventData>
+<Data Name="Message">Network Location Awareness service started</Data>
+</EventData>
+</Event>
+
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+<System>
+<Provider Name="Service Control Manager"/>
+<EventID>7036</EventID>
+<TimeCreated SystemTime="2024-01-15T10:02:30.777777Z"/>
+<EventRecordID>3007</EventRecordID>
+<Channel>System</Channel>
+<Computer>SRV-DC01.corp.local</Computer>
+</System>
+<EventData>
+<Data Name="Message">DHCP Client service started</Data>
+</EventData>
+</Event>
+
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+<System>
+<Provider Name="Service Control Manager"/>
+<EventID>7036</EventID>
+<TimeCreated SystemTime="2024-01-15T10:06:45.888888Z"/>
+<EventRecordID>3008</EventRecordID>
+<Channel>System</Channel>
+<Computer>SRV-DC01.corp.local</Computer>
+</System>
+<EventData>
+<Data Name="Message">Windows Firewall service started</Data>
+</EventData>
+</Event>
+
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+<System>
+<Provider Name="Service Control Manager"/>
+<EventID>7036</EventID>
+<TimeCreated SystemTime="2024-01-15T10:09:20.999999Z"/>
+<EventRecordID>3009</EventRecordID>
+<Channel>System</Channel>
+<Computer>SRV-DC01.corp.local</Computer>
+</System>
+<EventData>
+<Data Name="Message">Background Intelligent Transfer Service started</Data>
+</EventData>
+</Event>
+
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+<System>
+<Provider Name="Service Control Manager"/>
+<EventID>7036</EventID>
+<TimeCreated SystemTime="2024-01-15T10:11:50.101010Z"/>
+<EventRecordID>3010</EventRecordID>
+<Channel>System</Channel>
+<Computer>SRV-DC01.corp.local</Computer>
+</System>
+<EventData>
+<Data Name="Message">Windows Time service synchronized</Data>
+</EventData>
+</Event>
+
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+<System>
+<Provider Name="Service Control Manager"/>
+<EventID>7036</EventID>
+<TimeCreated SystemTime="2024-01-15T10:14:10.111111Z"/>
+<EventRecordID>3011</EventRecordID>
+<Channel>System</Channel>
+<Computer>SRV-DC01.corp.local</Computer>
+</System>
+<EventData>
+<Data Name="Message">Windows Defender Antivirus Service updated</Data>
+</EventData>
+</Event>
+
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+<System>
+<Provider Name="Service Control Manager"/>
+<EventID>7036</EventID>
+<TimeCreated SystemTime="2024-01-15T10:16:30.121212Z"/>
+<EventRecordID>3012</EventRecordID>
+<Channel>System</Channel>
+<Computer>SRV-DC01.corp.local</Computer>
+</System>
+<EventData>
+<Data Name="Message">Network service started</Data>
+</EventData>
+</Event>
+
+</Events>

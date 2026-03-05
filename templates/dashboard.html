@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>SOC Event Monitor</title>
+<script src="https://cdn.socket.io/4.3.2/socket.io.min.js"></script>
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+background:#f5f5f5;
+font-family:Arial, sans-serif;
+color:#333;
+}
+
+.header{
+background:#fff;
+padding:12px 20px;
+border-bottom:1px solid #ddd;
+box-shadow:0 1px 3px rgba(0,0,0,0.1);
+}
+
+.header h1{
+font-size:18px;
+font-weight:normal;
+color:#333;
+}
+
+.stats{
+background:#fff;
+padding:15px 20px;
+margin:10px 20px;
+border:1px solid #ddd;
+display:flex;
+gap:40px;
+}
+
+.stat{
+}
+
+.stat-label{
+font-size:11px;
+color:#666;
+text-transform:uppercase;
+margin-bottom:3px;
+}
+
+.stat-value{
+font-size:22px;
+font-weight:bold;
+color:#333;
+}
+
+.container{
+display:flex;
+gap:10px;
+padding:0 20px;
+}
+
+.left-panel{
+width:250px;
+}
+
+.center-panel{
+flex:1;
+}
+
+.right-panel{
+width:300px;
+}
+
+.panel{
+background:#fff;
+border:1px solid #ddd;
+margin-bottom:10px;
+}
+
+.panel-header{
+background:#f9f9f9;
+padding:10px 15px;
+border-bottom:1px solid #ddd;
+font-size:13px;
+font-weight:bold;
+color:#333;
+}
+
+.panel-body{
+padding:10px;
+max-height:500px;
+overflow-y:auto;
+}
+
+.alert-item{
+padding:8px 10px;
+margin-bottom:5px;
+border-left:3px solid #dc3545;
+background:#fff;
+border:1px solid #eee;
+font-size:12px;
+cursor:pointer;
+}
+
+.alert-item:hover{
+background:#f9f9f9;
+}
+
+.alert-item strong{
+display:block;
+margin-bottom:3px;
+}
+
+.alert-item small{
+color:#666;
+font-size:11px;
+}
+
+#logs{
+background:#fff;
+border:1px solid #ddd;
+height:600px;
+overflow-y:auto;
+}
+
+.log-entry{
+padding:10px 15px;
+border-bottom:1px solid #f0f0f0;
+font-family:Consolas, monospace;
+font-size:12px;
+line-height:1.8;
+cursor:pointer;
+}
+
+.log-entry:hover{
+background:#fafafa;
+}
+
+.log-time{
+color:#666;
+}
+
+.log-field{
+color:#333;
+margin-right:15px;
+}
+
+.log-field span{
+color:#0066cc;
+}
+
+.log-data{
+color:#666;
+margin-left:20px;
+display:block;
+margin-top:3px;
+}
+
+.badge{
+display:inline-block;
+padding:2px 8px;
+border-radius:3px;
+font-size:10px;
+font-weight:bold;
+margin-left:10px;
+}
+
+.badge-critical{
+background:#dc3545;
+color:#fff;
+}
+
+.badge-high{
+background:#fd7e14;
+color:#fff;
+}
+
+.badge-medium{
+background:#ffc107;
+color:#000;
+}
+
+.badge-info{
+background:#6c757d;
+color:#fff;
+}
+
+.mitre{
+background:#e9ecef;
+color:#495057;
+padding:2px 6px;
+border-radius:3px;
+font-size:10px;
+margin-left:8px;
+}
+
+.actions{
+margin-top:8px;
+}
+
+.btn{
+background:#007bff;
+color:#fff;
+border:none;
+padding:5px 12px;
+font-size:11px;
+cursor:pointer;
+margin-right:5px;
+border-radius:3px;
+}
+
+.btn:hover{
+background:#0056b3;
+}
+
+.btn-secondary{
+background:#6c757d;
+}
+
+.btn-secondary:hover{
+background:#545b62;
+}
+
+.btn-danger{
+background:#dc3545;
+}
+
+.btn-danger:hover{
+background:#c82333;
+}
+
+.investigation-box{
+padding:15px;
+background:#f9f9f9;
+border:1px solid #ddd;
+margin-top:10px;
+}
+
+.timeline-item{
+padding:10px;
+margin-bottom:8px;
+background:#fff;
+border-left:3px solid #007bff;
+border:1px solid #e9ecef;
+font-size:12px;
+}
+
+.timeline-item strong{
+color:#dc3545;
+display:block;
+margin-bottom:3px;
+}
+
+.timeline-item small{
+color:#666;
+}
+
+.modal{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.5);
+z-index:1000;
+}
+
+.modal-content{
+background:#fff;
+width:700px;
+max-height:80%;
+overflow-y:auto;
+margin:50px auto;
+border:1px solid #ddd;
+box-shadow:0 4px 8px rgba(0,0,0,0.2);
+}
+
+.modal-header{
+background:#f9f9f9;
+padding:15px 20px;
+border-bottom:1px solid #ddd;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.modal-header h2{
+font-size:16px;
+font-weight:bold;
+color:#333;
+}
+
+.modal-close{
+background:none;
+border:none;
+font-size:24px;
+cursor:pointer;
+color:#666;
+}
+
+.modal-close:hover{
+color:#000;
+}
+
+.modal-body{
+padding:20px;
+}
+
+.detail-row{
+padding:8px 0;
+border-bottom:1px solid #f0f0f0;
+display:flex;
+}
+
+.detail-label{
+width:200px;
+font-weight:bold;
+color:#333;
+font-size:13px;
+}
+
+.detail-value{
+flex:1;
+color:#666;
+font-size:13px;
+font-family:Consolas, monospace;
+}
+
+.flag-section{
+margin-top:20px;
+padding-top:20px;
+border-top:2px solid #ddd;
+}
+
+.flag-section h3{
+font-size:14px;
+margin-bottom:10px;
+color:#333;
+}
+
+.severity-options{
+display:flex;
+gap:10px;
+margin-bottom:15px;
+}
+
+.severity-btn{
+flex:1;
+padding:10px;
+border:2px solid #ddd;
+background:#fff;
+cursor:pointer;
+text-align:center;
+font-weight:bold;
+font-size:12px;
+border-radius:3px;
+}
+
+.severity-btn:hover{
+background:#f9f9f9;
+}
+
+.severity-btn.selected{
+border-color:#007bff;
+background:#e7f3ff;
+}
+
+.severity-btn.low{
+color:#28a745;
+}
+
+.severity-btn.medium{
+color:#ffc107;
+}
+
+.severity-btn.high{
+color:#fd7e14;
+}
+
+.severity-btn.critical{
+color:#dc3545;
+}
+
+.attack-chain{
+margin-top:15px;
+padding:15px;
+background:#f9f9f9;
+border:1px solid #ddd;
+border-radius:3px;
+}
+
+.attack-chain h4{
+font-size:13px;
+margin-bottom:10px;
+color:#333;
+}
+
+.chain-step{
+padding:8px 12px;
+margin:5px 0;
+background:#fff;
+border-left:3px solid #007bff;
+border:1px solid #e9ecef;
+font-size:12px;
+position:relative;
+padding-left:30px;
+}
+
+.chain-step::before{
+content:attr(data-step);
+position:absolute;
+left:8px;
+top:8px;
+font-weight:bold;
+color:#007bff;
+}
+
+.chain-arrow{
+text-align:center;
+color:#999;
+font-size:16px;
+margin:3px 0;
+}
+
+</style>
+</head>
+<body>
+
+<div id="contextScreen" style="display:flex;align-items:center;justify-content:center;height:100vh;background:#1e1e1e;color:#fff;flex-direction:column;">
+<h1 style="font-size:32px;margin-bottom:20px;">SOC MONITORING SESSION ACTIVE</h1>
+<div style="text-align:left;font-size:16px;line-height:2;">
+<p><strong>Environment:</strong> Corporate Lab Network</p>
+<p id="hostInfo"><strong>Monitored Host:</strong> Loading...</p>
+<p><strong>Log Sources:</strong> Security | Sysmon | System</p>
+<p><strong>SIEM Status:</strong> <span style="color:#28a745;">● Collecting Events</span></p>
+<p id="scenarioInfo"><strong>Scenario:</strong> <span style="color:#ffc107;">Loading...</span></p>
+</div>
+<button class="btn" style="margin-top:30px;padding:12px 30px;font-size:16px;" onclick="startMonitoring()">Start Monitoring</button>
+</div>
+
+<div id="mainDashboard" style="display:none;">
+
+<div class="header">
+<h1>Security Operations Center - Event Monitor</h1>
+</div>
+
+<div class="stats">
+<div class="stat">
+<div class="stat-label">Events</div>
+<div class="stat-value" id="total-events">0</div>
+</div>
+<div class="stat">
+<div class="stat-label">Alerts</div>
+<div class="stat-value" id="total-alerts">0</div>
+</div>
+<div class="stat">
+<div class="stat-label">Critical</div>
+<div class="stat-value" id="critical-alerts" style="color:#dc3545;">0</div>
+</div>
+<div class="stat">
+<div class="stat-label">Status</div>
+<div class="stat-value" style="color:#28a745;font-size:16px;">● LIVE</div>
+</div>
+</div>
+
+<div class="container">
+
+<div class="left-panel">
+<div class="panel">
+<div class="panel-header">Active Alerts</div>
+<div class="panel-body" id="alert-feed">
+<p style="color:#999;font-size:12px;">No alerts</p>
+</div>
+</div>
+</div>
+
+<div class="center-panel">
+<div id="logs"></div>
+</div>
+
+<div class="right-panel">
+<div class="panel">
+<div class="panel-header">Investigation</div>
+<div class="panel-body" id="investigation-panel">
+<p style="color:#999;font-size:12px;">Select an alert to investigate</p>
+</div>
+</div>
+</div>
+
+</div>
+
+<div id="incidentSummary" class="modal">
+<div class="modal-content">
+<div class="modal-header">
+<h2>Incident Report Summary</h2>
+<button class="modal-close" onclick="closeIncidentSummary()">&times;</button>
+</div>
+<div class="modal-body" id="summaryBody">
+</div>
+</div>
+</div>
+
+<div id="eventModal" class="modal">
+<div class="modal-content">
+<div class="modal-header">
+<h2>Event Details</h2>
+<button class="modal-close" onclick="closeModal()">&times;</button>
+</div>
+<div class="modal-body" id="modalBody">
+</div>
+</div>
+</div>
+
+<script>
+
+var socket = io();
+var totalEvents = 0;
+var totalAlerts = 0;
+var criticalAlerts = 0;
+var allEvents = [];
+var monitoringStarted = false;
+var currentScenario = window.location.pathname.includes('scenario2') ? '2' : '1';
+
+// Set scenario info on load
+if(currentScenario === '2'){
+document.getElementById('hostInfo').innerHTML = '<strong>Monitored Host:</strong> WKS-FIN02.corp.local';
+document.getElementById('scenarioInfo').innerHTML = '<strong>Scenario:</strong> <span style="color:#dc3545;">Ransomware Attack</span>';
+} else {
+document.getElementById('hostInfo').innerHTML = '<strong>Monitored Host:</strong> SRV-DC01.corp.local';
+document.getElementById('scenarioInfo').innerHTML = '<strong>Scenario:</strong> <span style="color:#ffc107;">Data Exfiltration</span>';
+}
+
+function startMonitoring(){
+document.getElementById('contextScreen').style.display = 'none';
+document.getElementById('mainDashboard').style.display = 'block';
+monitoringStarted = true;
+socket.emit('student_connect', {scenario: currentScenario});
+}
+
+socket.on("connect", function(){
+console.log("Connected");
+});
+
+socket.on("event", function(data){
+
+if(!monitoringStarted) return;
+
+allEvents.push(data);
+totalEvents++;
+
+document.getElementById("total-events").textContent = totalEvents;
+
+let logBox = document.getElementById("logs");
+let entry = document.createElement("div");
+entry.className = "log-entry";
+entry.id = "event-" + data.id;
+
+let html = `
+<span class="log-time">${data.time}</span>
+<span class="log-field">EventID=<span>${data.event_id}</span></span>
+<span class="log-field">Channel=<span>${data.channel}</span></span>
+<span class="log-field">Computer=<span>${data.computer}</span></span>
+`;
+
+if(Object.keys(data.data).length > 0){
+let keyFields = [];
+for(let key in data.data){
+if(['TargetUserName', 'IpAddress', 'Image', 'DestinationIp'].includes(key)){
+keyFields.push(`${key}=${data.data[key]}`);
+}
+}
+if(keyFields.length > 0){
+html += `<span class="log-data">${keyFields.join(' ')}</span>`;
+}
+}
+
+// All logs get investigate and flag buttons
+html += `
+<div class="actions">
+<button class="btn" onclick="investigate(${data.id})">Investigate</button>
+<button class="btn btn-secondary" onclick="showFlagDialog(${data.id})">Flag as Alert</button>
+</div>
+`;
+
+entry.innerHTML = html;
+entry.ondblclick = function(){ showEventDetails(data); };
+logBox.appendChild(entry);
+logBox.scrollTop = logBox.scrollHeight;
+
+});
+
+function investigate(id){
+let event = allEvents[id];
+let computer = event.computer;
+let eventTime = new Date(event.time);
+
+let related = allEvents.filter(e => {
+if(e.computer !== computer) return false;
+let eTime = new Date(e.time);
+let timeDiff = Math.abs(eTime - eventTime) / 60000;
+return timeDiff <= 15;
+});
+
+let panel = document.getElementById("investigation-panel");
+panel.innerHTML = `
+<h3 style="font-size:14px;margin-bottom:10px;">Investigation: ${computer}</h3>
+<p style="font-size:12px;color:#666;margin-bottom:15px;">
+Total Events: ${related.length} | Alerts: ${related.filter(e => e.alert).length} | Time Window: 15 min
+</p>
+<strong style="font-size:13px;display:block;margin-bottom:10px;">Related Events Timeline</strong>
+`;
+
+related.forEach(e => {
+panel.innerHTML += `
+<div style="padding:8px;margin:5px 0;background:#f9f9f9;border-left:3px solid ${e.alert ? '#dc3545' : '#ddd'};font-size:11px;">
+<strong style="color:${e.alert ? '#dc3545' : '#333'};">${e.alert || 'Normal Activity'}</strong><br>
+<small style="color:#666;">${e.time.split('T')[1].split('.')[0]} - EventID: ${e.event_id} - ${e.channel}</small>
+${e.mitre ? '<br><small style="color:#007bff;">' + e.mitre + '</small>' : ''}
+</div>
+`;
+});
+
+panel.innerHTML += `
+<strong style="font-size:13px;display:block;margin:15px 0 10px 0;">Attack Timeline</strong>
+`;
+
+let alerts = related.filter(e => e.alert);
+if(alerts.length > 0){
+alerts.forEach((e, idx) => {
+panel.innerHTML += `
+<div class="timeline-item">
+<strong>${idx + 1}. ${e.alert}</strong><br>
+<small>${e.time.split('T')[1].split('.')[0]} - EventID: ${e.event_id}</small>
+${e.mitre ? '<br><small style="color:#007bff;">' + e.mitre + '</small>' : ''}
+</div>
+`;
+});
+} else {
+panel.innerHTML += `<p style="color:#999;font-size:12px;">No alerts detected in this timeframe</p>`;
+}
+
+panel.innerHTML += `
+<button class="btn btn-danger" style="width:100%;margin-top:10px;" onclick="containThreat('${computer}')">
+Contain Threat
+</button>
+<button class="btn" style="width:100%;margin-top:5px;" onclick="showEscalation('${computer}')">
+Escalate to L2
+</button>
+<button class="btn" style="width:100%;margin-top:5px;" onclick="generateIncidentReport()">
+Investigation Questions
+</button>
+`;
+}
+
+function showEscalation(computer){
+let panel = document.getElementById("investigation-panel");
+panel.innerHTML = `
+<h3 style="font-size:14px;margin-bottom:15px;">Escalate to L2 - ${computer}</h3>
+<div style="margin-bottom:15px;">
+<strong style="display:block;margin-bottom:8px;">Reason for Escalation:</strong>
+<textarea id="escalationReason" style="width:100%;height:80px;padding:8px;border:1px solid #ddd;font-family:Arial;font-size:12px;" placeholder="Describe why this incident requires L2 investigation...\n\nExample:\n- Multiple failed login attempts detected\n- Suspicious admin privilege escalation\n- Possible data exfiltration attempt"></textarea>
+</div>
+<button class="btn" style="width:100%;" onclick="submitEscalation('${computer}')">
+Submit Escalation
+</button>
+`;
+}
+
+function submitEscalation(computer){
+let reason = document.getElementById('escalationReason').value;
+if(!reason.trim()){
+alert('Please provide a reason for escalation');
+return;
+}
+socket.emit("response", {event_id: 'ESCALATION', action: 'Escalate', reason: reason});
+alert('Incident escalated to L2 team\n\nYour escalation has been logged and assigned to a senior analyst.');
+}
+
+function generateIncidentReport(){
+let panel = document.getElementById("investigation-panel");
+panel.innerHTML = `
+<h3 style="font-size:14px;margin-bottom:15px;">Incident Investigation Guide</h3>
+<p style="font-size:12px;color:#666;margin-bottom:15px;">Answer these questions based on your log analysis:</p>
+
+<div style="font-size:12px;line-height:1.8;">
+<strong>Initial Compromise</strong>
+<div style="padding:5px 0;">1. Which host appears to be the initial point of compromise?</div>
+<div style="padding:5px 0;">2. What event indicates the first suspicious activity?</div>
+<div style="padding:5px 0;">3. Are there repeated login failures suggesting a brute force attempt?</div>
+
+<strong style="display:block;margin-top:15px;">Attacker Activity</strong>
+<div style="padding:5px 0;">4. Which user account was involved in suspicious activity?</div>
+<div style="padding:5px 0;">5. What IP address is associated with the attack?</div>
+<div style="padding:5px 0;">6. Which process execution events look abnormal?</div>
+<div style="padding:5px 0;">7. Do any logs indicate privilege escalation?</div>
+
+<strong style="display:block;margin-top:15px;">Reconnaissance & Discovery</strong>
+<div style="padding:5px 0;">8. What commands suggest reconnaissance activity?</div>
+<div style="padding:5px 0;">9. What information was the attacker gathering?</div>
+
+<strong style="display:block;margin-top:15px;">Data Exfiltration</strong>
+<div style="padding:5px 0;">10. Is there evidence of data collection or archiving?</div>
+<div style="padding:5px 0;">11. Are there any outbound network connections that appear suspicious?</div>
+<div style="padding:5px 0;">12. What data might have been stolen?</div>
+
+<strong style="display:block;margin-top:15px;">Response Actions</strong>
+<div style="padding:5px 0;">13. What Indicators of Compromise (IoCs) can be extracted?</div>
+<div style="padding:5px 0;">14. At what point should the incident be escalated to L2?</div>
+<div style="padding:5px 0;">15. What containment action should be taken first?</div>
+<div style="padding:5px 0;">16. What systems may have been affected by the attack?</div>
+<div style="padding:5px 0;">17. What remediation steps would be necessary?</div>
+</div>
+
+<button class="btn" style="width:100%;margin-top:15px;" onclick="investigate(0)">
+Return to Investigation
+</button>
+`;
+}
+
+function containThreat(computer){
+let panel = document.getElementById("investigation-panel");
+panel.innerHTML = `
+<h3 style="font-size:14px;margin-bottom:15px;">Incident Response - ${computer}</h3>
+<div style="margin-bottom:10px;">
+<strong style="display:block;margin-bottom:8px;">Select Containment Action:</strong>
+<button class="btn btn-danger" style="width:100%;margin-bottom:5px;" onclick="executeContainment('${computer}', 'Isolate Host')">Isolate Host from Network</button>
+<button class="btn btn-danger" style="width:100%;margin-bottom:5px;" onclick="executeContainment('${computer}', 'Kill Process')">Terminate Malicious Process</button>
+<button class="btn btn-danger" style="width:100%;margin-bottom:5px;" onclick="executeContainment('${computer}', 'Disable User')">Disable Compromised Account</button>
+<button class="btn btn-danger" style="width:100%;margin-bottom:5px;" onclick="executeContainment('${computer}', 'Block IP')">Block Source IP Address</button>
+<button class="btn btn-danger" style="width:100%;" onclick="executeContainment('${computer}', 'Remove Persistence')">Remove Persistence Mechanism</button>
+</div>
+`;
+}
+
+function executeContainment(computer, action){
+alert(`CONTAINMENT EXECUTED\n\nHost: ${computer}\nAction: ${action}\nStatus: SUCCESS\n\nThreat contained. Incident logged.`);
+socket.emit("containment", {computer: computer, action: action});
+}
+
+function respond(id, event_id, action){
+socket.emit("response", {event_id: event_id, action: action});
+let elem = document.getElementById("event-" + id);
+elem.style.opacity = "0.6";
+elem.querySelector(".actions").innerHTML = `<span style="color:#28a745;">✓ ${action}</span>`;
+}
+
+function showEventDetails(data){
+let modal = document.getElementById("eventModal");
+let modalBody = document.getElementById("modalBody");
+
+let html = `
+<h3 style="margin-bottom:15px;">Event Details</h3>
+<div class="detail-row">
+<div class="detail-label">Event ID</div>
+<div class="detail-value">${data.event_id}</div>
+</div>
+<div class="detail-row">
+<div class="detail-label">Time Created</div>
+<div class="detail-value">${data.time}</div>
+</div>
+<div class="detail-row">
+<div class="detail-label">Computer</div>
+<div class="detail-value">${data.computer}</div>
+</div>
+<div class="detail-row">
+<div class="detail-label">Channel</div>
+<div class="detail-value">${data.channel}</div>
+</div>
+`;
+
+if(data.alert){
+html += `
+<div class="detail-row">
+<div class="detail-label">System Alert</div>
+<div class="detail-value" style="color:#dc3545;font-weight:bold;">${data.alert}</div>
+</div>
+<div class="detail-row">
+<div class="detail-label">Severity</div>
+<div class="detail-value"><span class="badge badge-${data.severity.toLowerCase()}">${data.severity}</span></div>
+</div>
+`;
+}
+
+if(data.mitre){
+html += `
+<div class="detail-row">
+<div class="detail-label">MITRE ATT&CK</div>
+<div class="detail-value">${data.mitre}</div>
+</div>
+`;
+}
+
+html += `<h4 style="margin:15px 0 10px 0;border-top:1px solid #ddd;padding-top:15px;">Event Data (All Fields)</h4>`;
+
+if(Object.keys(data.data).length > 0){
+for(let key in data.data){
+html += `
+<div class="detail-row">
+<div class="detail-label">${key}</div>
+<div class="detail-value">${data.data[key] || '<i style="color:#999;">null</i>'}</div>
+</div>
+`;
+}
+} else {
+html += `<div class="detail-row"><div class="detail-value" style="color:#999;">No event data available</div></div>`;
+}
+
+html += `
+<div style="margin-top:20px;display:flex;gap:10px;">
+<button class="btn" style="flex:1;" onclick="closeModal();investigate(${data.id});">Investigate Further</button>
+<button class="btn btn-secondary" style="flex:1;" onclick="closeModal();showFlagDialog(${data.id});">Flag as Alert</button>
+</div>
+`;
+
+modalBody.innerHTML = html;
+modal.style.display = "block";
+}
+
+var selectedSeverity = null;
+
+function selectSeverity(elem, severity){
+document.querySelectorAll('.severity-btn').forEach(btn => btn.classList.remove('selected'));
+elem.classList.add('selected');
+selectedSeverity = severity;
+}
+
+function showFlagDialog(id){
+let event = allEvents[id];
+let modal = document.getElementById("eventModal");
+let modalBody = document.getElementById("modalBody");
+
+modalBody.innerHTML = `
+<h3 style="margin-bottom:15px;">Flag Event as Alert</h3>
+<div style="margin-bottom:15px;">
+<strong style="display:block;margin-bottom:8px;">Event: ${event.event_id} - ${event.computer}</strong>
+<small style="color:#666;">${event.time}</small>
+</div>
+
+<div style="margin-bottom:15px;">
+<strong style="display:block;margin-bottom:8px;">Select Severity:</strong>
+<div class="severity-options">
+<div class="severity-btn low" onclick="selectSeverity(this, 'LOW')">LOW</div>
+<div class="severity-btn medium" onclick="selectSeverity(this, 'MEDIUM')">MEDIUM</div>
+<div class="severity-btn high" onclick="selectSeverity(this, 'HIGH')">HIGH</div>
+<div class="severity-btn critical" onclick="selectSeverity(this, 'CRITICAL')">CRITICAL</div>
+</div>
+</div>
+
+<div style="margin-bottom:15px;">
+<strong style="display:block;margin-bottom:8px;">Reason for Flagging:</strong>
+<textarea id="flagReason" style="width:100%;height:60px;padding:8px;border:1px solid #ddd;font-family:Arial;font-size:12px;" placeholder="Why is this event suspicious?"></textarea>
+</div>
+
+<div style="margin-bottom:15px;">
+<strong style="display:block;margin-bottom:8px;">MITRE Technique (Optional):</strong>
+<input type="text" id="flagMitre" style="width:100%;padding:8px;border:1px solid #ddd;font-family:Arial;font-size:12px;" placeholder="e.g., T1110 - Brute Force">
+</div>
+
+<button class="btn" style="width:100%;" onclick="submitFlag(${id})">Submit Flag</button>
+`;
+
+modal.style.display = "block";
+}
+
+function submitFlag(id){
+if(!selectedSeverity){
+alert('Please select a severity level');
+return;
+}
+
+let reason = document.getElementById('flagReason').value;
+let mitre = document.getElementById('flagMitre').value;
+let event = allEvents[id];
+
+socket.emit("flag", {
+event_id: event.event_id,
+severity: selectedSeverity,
+reason: reason,
+mitre: mitre,
+computer: event.computer,
+time: event.time
+});
+
+// Add to alert feed
+let alertFeed = document.getElementById("alert-feed");
+if(alertFeed.querySelector('p')) alertFeed.innerHTML = '';
+
+let alertItem = document.createElement("div");
+alertItem.className = "alert-item";
+alertItem.innerHTML = `
+<strong>ANALYST FLAGGED: ${event.event_id}</strong>
+<small>${event.computer} - ${event.time.split('T')[1].split('.')[0]}</small>
+<br><span class="badge badge-${selectedSeverity.toLowerCase()}" style="margin:5px 0;display:inline-block;">${selectedSeverity}</span>
+${reason ? '<br><small style="color:#666;">' + reason + '</small>' : ''}
+`;
+alertItem.onclick = function(){ investigate(id); };
+alertFeed.insertBefore(alertItem, alertFeed.firstChild);
+
+if(alertFeed.children.length > 8){
+alertFeed.removeChild(alertFeed.lastChild);
+}
+
+totalAlerts++;
+if(selectedSeverity === 'CRITICAL') criticalAlerts++;
+document.getElementById("total-alerts").textContent = totalAlerts;
+document.getElementById("critical-alerts").textContent = criticalAlerts;
+
+alert('Event flagged as ' + selectedSeverity);
+closeModal();
+selectedSeverity = null;
+}
+
+function closeModal(){
+document.getElementById("eventModal").style.display = "none";
+}
+
+window.onclick = function(event){
+let modal = document.getElementById("eventModal");
+if(event.target == modal){
+modal.style.display = "none";
+}
+}
+
+</script>
+
+</body>
+</html>

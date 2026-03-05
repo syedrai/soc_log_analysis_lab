@@ -1,0 +1,289 @@
+# SOC Lab Teaching Flow - Instructor Guide
+
+## Pre-Lab Setup (5 minutes)
+
+1. Start the server: `python server.py`
+2. Verify all students can access: `http://YOUR-IP:5000`
+3. Have INVESTIGATION_GUIDE.txt ready for reference
+
+---
+
+## Lab Structure (60 minutes)
+
+### Part 1: Introduction (10 minutes)
+
+**Key Concept to Explain:**
+
+"Real SOC analysts don't look for malware first. They look for **behavior that doesn't belong**."
+
+**What to Say:**
+
+"Today you're SOC Level 1 analysts monitoring a corporate domain controller. Your job is to:
+1. Monitor incoming events
+2. Detect suspicious patterns
+3. Investigate alerts
+4. Reconstruct the attack timeline
+5. Contain the threat
+
+Most of what you'll see is normal activity. Your challenge is finding what doesn't belong."
+
+---
+
+### Part 2: Monitoring Phase (15 minutes)
+
+**Students click "Start Monitoring"**
+
+**What They'll See First:**
+- Normal service starts (Windows Defender, DNS, Print Spooler)
+- Legitimate user logins
+- Standard applications (Chrome, Outlook, Notepad)
+
+**Teaching Point:**
+"This is what normal looks like. SOC work is 90% normal, 10% threats."
+
+**Then Alerts Appear:**
+- Failed login attempts
+- Successful login
+- Admin privileges
+
+**Ask Students:**
+"What pattern do you notice? Same IP? Same user? Same timeframe?"
+
+---
+
+### Part 3: Investigation Phase (15 minutes)
+
+**Guide Students:**
+
+1. **Click on an alert** in the left panel
+2. **View the investigation panel** - shows related events
+3. **Look for the story:**
+   - Multiple failed logins → Brute force
+   - Successful login → Compromise
+   - Admin privileges → Escalation
+   - Recon commands → Discovery
+   - SMB access → Lateral movement
+   - Archive creation → Data collection
+   - Outbound traffic → Exfiltration
+
+**Key Question:**
+"Can you reconstruct what the attacker did step by step?"
+
+---
+
+### Part 4: Event Analysis (10 minutes)
+
+**Have Students Double-Click Events**
+
+They'll see:
+- Full event details
+- Flag severity options (LOW/MEDIUM/HIGH/CRITICAL)
+- Attack chain reconstruction
+
+**Teaching Exercise:**
+"Flag each malicious event with the appropriate severity. Think about impact:
+- Failed login = HIGH (could be brute force)
+- Admin escalation = CRITICAL (full system access)
+- Data exfiltration = CRITICAL (data breach)"
+
+---
+
+### Part 5: Incident Response (10 minutes)
+
+**Containment Actions:**
+
+When students click "Contain Threat", they choose:
+1. Isolate Host from Network
+2. Terminate Malicious Process
+3. Disable Compromised Account
+4. Block Source IP Address
+5. Remove Persistence Mechanism
+
+**Discussion:**
+"Which action should you take first? Why?"
+
+**Answer:** Isolate host - prevents further damage while you investigate
+
+**Escalation:**
+
+Students must provide a reason:
+```
+Example:
+- Multiple failed login attempts from 192.168.1.105
+- Successful compromise of administrator account
+- Privilege escalation detected
+- Reconnaissance commands executed
+- Data exfiltration to suspicious IP 185.220.101.45
+- Recommend immediate containment
+```
+
+---
+
+### Part 6: Timeline Reconstruction (10 minutes)
+
+**Challenge Students:**
+
+"Build the complete attack timeline. What happened and when?"
+
+**Expected Answer:**
+
+```
+Phase 1: Initial Access (10:01-10:03)
+- Brute force attack on administrator account
+- Source: 192.168.1.105
+
+Phase 2: Compromise (10:04)
+- Successful login achieved
+
+Phase 3: Privilege Escalation (10:05)
+- Admin privileges assigned
+
+Phase 4: Reconnaissance (10:07)
+- whoami, net user, net group commands
+
+Phase 5: Lateral Movement (10:10)
+- SMB C$ share accessed
+
+Phase 6: Data Collection (10:13)
+- data.rar archive created
+
+Phase 7: Exfiltration (10:15)
+- Data sent to 185.220.101.45
+```
+
+---
+
+### Part 7: Incident Report (5 minutes)
+
+**Students Click "Generate Incident Report"**
+
+Review the summary together:
+- Attack type identified
+- MITRE techniques mapped
+- Timeline documented
+- Containment recommendations
+
+**Teaching Point:**
+"This is what you'd submit to your SOC manager or L2 team."
+
+---
+
+## Key Teaching Moments
+
+### When Students Miss Alerts
+
+"Notice how easy it is to miss threats in the noise? That's why SIEMs have detection rules."
+
+### When Students Flag Everything
+
+"Not every failed login is an attack. One failed login = typo. Four in a row = brute force."
+
+### When Students Don't Investigate
+
+"Clicking 'False Positive' without investigating is how breaches happen."
+
+### When Students Delay Response
+
+"In a real SOC, every minute matters. Attackers move fast."
+
+---
+
+## Common Student Questions
+
+**Q: "How do I know what's normal vs suspicious?"**
+A: "Context. One failed login = normal. Four from the same IP = suspicious. Recon commands = definitely suspicious."
+
+**Q: "What if I flag something wrong?"**
+A: "Better to escalate and be wrong than miss a real threat. That's why we have L2 analysts."
+
+**Q: "Why are there so many normal events?"**
+A: "Real SOC work is filtering noise. That's the job."
+
+**Q: "How do I know which MITRE technique it is?"**
+A: "The system shows you, but in real life you'd reference the MITRE ATT&CK framework."
+
+---
+
+## Post-Lab Discussion (5 minutes)
+
+**Questions to Ask:**
+
+1. "What was the initial attack vector?" (Brute force)
+2. "What account was compromised?" (administrator)
+3. "What data was stolen?" (Documents in data.rar)
+4. "What should we do first to contain this?" (Isolate host)
+5. "What could have prevented this?" (MFA, account lockout policy, network segmentation)
+
+---
+
+## Success Criteria
+
+Students successfully completed the lab if they can:
+
+✓ Identify the brute force attack
+✓ Recognize privilege escalation
+✓ Detect reconnaissance activity
+✓ Spot data exfiltration
+✓ Reconstruct the attack timeline
+✓ Choose appropriate containment
+✓ Explain their reasoning
+
+---
+
+## Files Generated During Lab
+
+Check these after the session:
+
+- `student_responses.log` - Investigation actions
+- `student_flags.log` - Severity assessments
+- `containment_actions.log` - Incident response decisions
+
+Review these to see who understood the concepts.
+
+---
+
+## Troubleshooting During Lab
+
+**Students see no events:**
+- Check browser console (F12)
+- Verify server is running
+- Refresh the page
+
+**Events stream too fast:**
+- Adjust `time.sleep()` in server.py
+- Pause and explain key events
+
+**Students confused:**
+- Show INVESTIGATION_GUIDE.txt
+- Walk through one alert together
+- Emphasize: "Look for patterns, not individual events"
+
+---
+
+## Extension Activities
+
+**For Advanced Students:**
+
+1. "What persistence mechanisms might the attacker have installed?"
+2. "How would you hunt for other compromised accounts?"
+3. "What additional logs would you want to see?"
+4. "Write a detection rule for this attack"
+
+**For Struggling Students:**
+
+1. Focus on just the brute force phase
+2. Have them identify one attack technique
+3. Pair them with stronger students
+4. Use INVESTIGATION_GUIDE.txt as reference
+
+---
+
+## The One Thing to Emphasize
+
+**"SOC analysis is story reconstruction, not log reading."**
+
+Logs are clues. The attack timeline is the story. If students leave understanding that, the lab succeeded.
+
+---
+
+Good luck with the session!
